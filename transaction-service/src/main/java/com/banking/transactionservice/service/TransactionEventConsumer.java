@@ -26,6 +26,7 @@ public class TransactionEventConsumer {
     private static final long OTP_EXPIRY_MINUTES = 5;
     private static final String TRANSACTION_OTP_GENERATED_TOPIC = "transaction.otp.generated";
 
+    @KafkaListener(topics = "verification.required" )
     public void consumeVerificationRequired(@Payload Map<String,Object> payload){
 
         try{
