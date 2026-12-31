@@ -29,6 +29,8 @@ public class TransactionEventConsumer {
     private static final String TRANSACTION_OTP_GENERATED_TOPIC = "transaction.otp.generated";
     private static final String CLEAN_TRANSACTIONS_TOPIC = "fraud.check.clean";
 
+    @KafkaListener(topics = "verification.required" )
+    public void consumeVerificationRequired(@Payload Map<String,Object> payload){
     public void consumeVerificationRequired(@Payload Map<String, Object> payload) {
 
         try {
