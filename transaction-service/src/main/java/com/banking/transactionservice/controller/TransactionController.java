@@ -24,8 +24,8 @@ public class TransactionController {
     public ResponseEntity<TransactionResponse> transfer(@Valid @RequestBody TransferRequest request) {
         log.info("Transfer request received: fromAccountId={}, toAccountId={}, amount={}", request.senderAccountNumber(), request.receiverAccountNumber(), request.amount());
 
-         return ResponseEntity.status(HttpStatus.CREATED)
-                 .body(transactionService.transfer(request));
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(transactionService.transfer(request));
     }
 
     @GetMapping("/{transactionId}")
@@ -47,4 +47,5 @@ public class TransactionController {
         log.info("Verify OTP request received: transactionId={}, otp={}", transactionId, otp);
 
         return ResponseEntity.ok(transactionService.verifyOtp(transactionId, otp));
+    }
 }
